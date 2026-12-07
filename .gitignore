@@ -10,3 +10,4 @@ wheels/
 .venv
 *Old*
 data/
+.DS_Store

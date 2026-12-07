@@ -58,10 +58,26 @@ While `policy_id`-grouped holdout testing checks contract-level generalization w
 * **Chronological out-of-time (OOT) backtesting:** Train on earlier observation periods and evaluate on subsequent unseen calendar/valuation windows (including rolling or expanding time splits) so lapse behavior is tested across shifting interest-rate and equity environments rather than random/grouped time overlap alone.
 * **Covariate & tail extrapolation checks:** Track input distributions and boundary clipping rates (`itm_excess_clipped`, `treasury_10yr`, `rate_spread`, `withdrawal_flag`, `in_surrender_period`, and `duration_8_cliff`) in new periods, flagging out-of-range shifts where linear logit extrapolation or tree leaf bounds may behave unexpectedly.
 * **Calibration & SHAP drift triggers:** Monitor aggregate and slice `A/E` (`itm_bucket`, `duration_band`, and `duration_8_cliff`), Log-Loss/Brier scores, and conditioned SHAP summaries on a defined cadence, setting clear thresholds for deeper root-cause review, recalibration, or challenger re-evaluation.
-### Champion Selection Rationale: Retaining the Parsimonious GLM
 
+### Champion Selection Rationale: Retaining the Parsimonious GLM
 When the parsimonious binomial GLM and the LightGBM challenger achieve comparable holdout calibration (`A/E` across aggregate and key slices such as `itm_bucket`, `duration_band`, and `duration_8_cliff`) and discrimination/error metrics on synthetic data, the **parsimonious GLM is retained as the champion model**.
 
 * **Transparency & actuarial auditability:** Explicit link-function parameters and linear/engineered terms make lapse sensitivities straightforward to inspect, challenge, and defend under ASOP 56 and NAIC model governance expectations.
 * **Simpler governance & maintenance:** Fewer tuning knobs, direct alignment with standard actuarial cash-flow/projection workflows, and lower risk of overfitting synthetic boundary quirks reduce ongoing validation and operational overhead.
 * **Challenger role:** LightGBM remains valuable as a challenger benchmark to surface potential non-linearities or slice interactions (such as moneyness-by-duration effects), warranting promotion only if it demonstrates clear, consistent out-of-sample/out-of-time gains that justify added complexity.
+
+## Out-of-Time Backtesting & Drift Monitoring (Real Inforce Transition)
+
+### Out-of-Time (OOT) Backtesting
+* **Temporal & Rolling Splits:** Validate models on future valuation periods not seen during training or hyperparameter tuning, supplemented by rolling/expanding time windows across changing rate environments.
+* **Cohort & Cliff Diagnostics:** Slice OOT results by issue cohort, `itm_bucket`, `duration_band`, `duration_8_cliff`, and `distribution_channel` to verify performance across surrender transitions and moneyness regimes.
+* **Baseline vs. Challenger Comparison:** Compare OOT Log-Loss, Brier score, and slice A/E for the GLM baseline and LightGBM challenger to guard against overfitting or unstable extrapolation in new market regimes.
+
+### Drift Monitoring & Tail Checks
+* **Covariate & Regime Drift:** Track feature distribution shifts (e.g., PSI and tail quantiles) on `itm_excess_clipped`, `excess_rate_spread`, `attained_age_centered`, `in_surrender_period`, `withdrawal_flag`, and `distribution_channel`, including boundary/clipping rates.
+* **Slice A/E & Rare-Tail Audits:** Monitor realized vs. expected lapses and slice sample counts (`n_rows`) on each experience refresh, re-running rare-tail checks so thin segments are identified early.
+* **Explainability Stability:** Periodically review conditioned SHAP summaries and directional responses to confirm model behavior aligns with actuarial expectations and ASOP 56 / NAIC documentation standards.
+
+### Re-Validation & Escalation
+* **Cadence:** Perform drift and A/E checks on each valuation/experience update and conduct a formal model review at least annually.
+* **Trigger Actions:** Pre-define A/E, drift, and error thresholds that require root-cause investigation, challenger retraining/re-tuning, or reliance on the GLM baseline until re-validated.
