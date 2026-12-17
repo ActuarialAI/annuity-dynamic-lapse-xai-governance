@@ -86,3 +86,4 @@ Full governance documentation—including champion–challenger validation detai
 
 * [ASOP 56 & NAIC Model Governance Notes](docs/governance_asop56_naic.md)
 * [ASOP 56 & NAIC Validation Checklist](docs/validation_checklist.md)
+- [Out-of-Time Backtesting & Drift Monitoring](docs/out_of_time_backtesting_and_drift_monitoring.md) — Cohort/time-split evaluation, tail extrapolation checks, PSI/KS drift gates, and ASOP 56 / NAIC escalation thresholds for real inforce GMWB data.
