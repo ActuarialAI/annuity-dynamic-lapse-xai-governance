@@ -44,21 +44,42 @@ To inspect how the LightGBM challenger models lapse behavior on the holdout spli
 
 ---
 
-## Suggested Repository Structure
+## Repository Structure
 
 ```text
-project_root/
+annuity-dynamic-lapse-xai-governance/
+├── LICENSE
 ├── README.md
+├── pyproject.toml
+├── uv.lock
+├── .gitignore
+├── configs/
+│   └── model_config.yaml
+├── data/
+│   ├── synthetic_annuity_panel.parquet
+│   └── test_predictions.parquet
 ├── docs/
-│   ├── governance_asop56_naic.md
-│   └── validation_checklist.md
-├── lapse_engine/
-│   ├── challenger_lgbm.py
-│   ├── shap_diagnostics.py
-│   └── ...
-└── data/
-    └── test_predictions.parquet
-```
+│   ├── ASOP56_Model_Validation_Memo.md
+│   ├── Governance_asop56_naic.md
+│   ├── NAIC_AI_Governance_Checklist.md
+│   └── out_of_time_backtesting_drift_monitoring.md
+├── src/
+│   ├── annuity_dynamic_lapse_xai_governance/
+│   │   └── __init__.py
+│   └── lapse_engine/
+│       ├── __init__.py
+│       ├── baseline_glm.py
+│       ├── challenger_lgbm.py
+│       ├── data_generator.py
+│       ├── features.py
+│       └── shap_diagnostics.py
+├── scripts/
+│   ├── audit_shap_tails.py
+│   └── verify_split_integrity.py
+└── tests/
+    ├── test.py
+    ├── test_features.py
+    └── test_monotonicity.py
 
 ---
 
@@ -87,3 +108,7 @@ Full governance documentation—including champion–challenger validation detai
 * [ASOP 56 & NAIC Model Governance Notes](docs/governance_asop56_naic.md)
 * [ASOP 56 & NAIC Validation Checklist](docs/validation_checklist.md)
 - [Out-of-Time Backtesting & Drift Monitoring](docs/out_of_time_backtesting_and_drift_monitoring.md) — Cohort/time-split evaluation, tail extrapolation checks, PSI/KS drift gates, and ASOP 56 / NAIC escalation thresholds for real inforce GMWB data.
+
+## Showcase & Non-Advisory Notice
+
+This repository is a public portfolio demonstration of annuity dynamic lapse modeling and explainable AI (XAI) governance workflows. All examples, metrics, and commentary are illustrative and intended for methodological review rather than production assumptions, formal actuarial sign-off, or investment/insurance advice. Licensed under the MIT License (`LICENSE`).
