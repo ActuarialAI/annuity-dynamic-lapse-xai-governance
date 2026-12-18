@@ -40,5 +40,5 @@
 ---
 
 ## 5. Governance Sign-Off (Portfolio / Self-Review)
-*  **Prepared By:** Connie Zhang (`Independent Actuarial / AI Governance Portfolio Author`) (`2026-12-05`)
+*  **Prepared By:** ActuarialAI (`Independent Actuarial / AI Governance Portfolio Author`) (`2026-12-05`)
 * **Independent / Peer Review:** `N/A FOR SOLO PORTFOLIO REPO]` (`Self Review/ D2026-12-10`)
