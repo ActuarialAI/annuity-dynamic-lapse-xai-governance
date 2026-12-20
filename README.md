@@ -106,8 +106,8 @@ Across both the full synthetic panel and the holdout test split, every evaluated
 Full governance documentation—including champion–challenger validation details, conditioned SHAP audit findings, model assumptions, limitations of the synthetic data-generating process (DGP), and the roadmap for transitioning to real inforce data with out-of-time backtesting and drift monitoring—is available in:
 
 * [ASOP 56 & NAIC Model Governance Notes](docs/governance_asop56_naic.md)
-* [ASOP 56 & NAIC Validation Checklist](docs/validation_checklist.md)
-- [Out-of-Time Backtesting & Drift Monitoring](docs/out_of_time_backtesting_and_drift_monitoring.md) — Cohort/time-split evaluation, tail extrapolation checks, PSI/KS drift gates, and ASOP 56 / NAIC escalation thresholds for real inforce GMWB data.
+* [ASOP 56 & NAIC Validation Checklist](docs/NAIC_AI_Governance_Checklist.md)
+- [Out-of-Time Backtesting & Drift Monitoring](docs/out_of_time_backtesting_drift_monitoring.md) — Cohort/time-split evaluation, tail extrapolation checks, PSI/KS drift gates, and ASOP 56 / NAIC escalation thresholds for real inforce GMWB data.
 
 ## Showcase & Non-Advisory Notice
 
